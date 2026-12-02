@@ -2,7 +2,6 @@ import { useTranslations } from 'next-intl';
 import { WarmSection, SectionHeader, Button, FadeIn } from '@arianeguay/design-system';
 import { NAV_HREFS } from '@/lib/nav';
 import styles from './SectionCommons.module.css';
-import themes from '@/styles/themes.module.css';
 
 export default function SectionCommons() {
   const t = useTranslations('home.commons');
@@ -14,7 +13,7 @@ export default function SectionCommons() {
   ];
 
   return (
-    <div className={themes.light}>
+    <div data-theme="light">
     <WarmSection bg="cream" py={62}>
       <SectionHeader
         tag={t('tag')}

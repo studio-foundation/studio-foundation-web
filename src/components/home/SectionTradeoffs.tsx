@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { WarmSection, SectionHeader, FadeIn } from '@arianeguay/design-system';
 import styles from './SectionTradeoffs.module.css';
-import themes from '@/styles/themes.module.css';
 
 export default function SectionTradeoffs() {
   const t = useTranslations('home.tradeoffs');
@@ -42,7 +41,7 @@ export default function SectionTradeoffs() {
   ];
 
   return (
-    <div className={themes.light}>
+    <div data-theme="light">
       <WarmSection bg="cream" py={62}>
         <SectionHeader
           tag={t('tag')}

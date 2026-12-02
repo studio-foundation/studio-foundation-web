@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
 import TableOfContents from '@/components/charter/TableOfContents';
-import themes from '@/styles/themes.module.css';
 import { NAV_HREFS } from '@/lib/nav';
 import styles from './charter.module.css';
 
@@ -81,7 +80,7 @@ export default function CharterPage() {
         py={[64, 63]}
       />
 
-      <div className={themes.light}>
+      <div data-theme="light">
         <WarmSection bg="paper" py={0}>
           <div className={styles.layout}>
 

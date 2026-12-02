@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { WarmSection, SectionHeader, Tag, Button, FadeIn } from '@arianeguay/design-system';
 import styles from './SectionProducts.module.css';
-import themes from '@/styles/themes.module.css';
 
 export default function SectionProducts() {
   const t = useTranslations('home.products');
@@ -24,7 +23,7 @@ export default function SectionProducts() {
   ];
 
   return (
-    <div className={themes.light}>
+    <div data-theme="light">
     <WarmSection bg="cream" py={62}>
       <SectionHeader
         tag={t('tag')}

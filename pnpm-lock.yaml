@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@arianeguay/design-system':
-        specifier: 0.3.1
-        version: 0.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: 0.4.0
+        version: 0.4.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.0)(@types/node@20.19.41)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -45,8 +45,8 @@ importers:
 
 packages:
 
-  '@arianeguay/design-system@0.3.1':
-    resolution: {integrity: sha512-JPRyOD3jishPjcF1YebSDwM7/0WCwI8ko6i20RdtZYtWVcHTvpsr/W7o2sLjRcd7NMrAjC8wRaUGOvPo6KhEIA==, tarball: https://npm.pkg.github.com/download/@arianeguay/design-system/0.3.1/d1ac10b53c74131a8f334c3c937259edaeb7a926}
+  '@arianeguay/design-system@0.4.0':
+    resolution: {integrity: sha512-8cnFmG5fMOr0QrBBYY2InQGVrPZ7zbQhyzo0D7wEPOUrVnh00EVXGWY+wlBAo5z/K+aZxxgz5u9IIoi51xs18A==, tarball: https://npm.pkg.github.com/download/@arianeguay/design-system/0.4.0/2ca0a9ad7b8fc28de3a542dd3c535d3209ba69c1}
     peerDependencies:
       react: '>=19'
       react-dom: '>=19'
@@ -2028,7 +2028,7 @@ packages:
 
 snapshots:
 
-  '@arianeguay/design-system@0.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@arianeguay/design-system@0.4.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
