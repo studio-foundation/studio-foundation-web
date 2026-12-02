@@ -10,7 +10,7 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "AGENTIC PIPELINE RUNTIME · AGPL-3.0",
+      "eyebrow": "Agentic pipeline runtime · AGPL-3.0",
       "title": "A kernel. An opinion.",
       "lead": "Studio runs AI agent pipelines via YAML configuration. Open source, declarative, retry-driven. It's voluntary.",
       "cta_read": "Read the case →",
@@ -133,7 +133,7 @@
   "install": {
     "meta_title": "Install Studio — Quick start in 4 steps",
     "meta_description": "Install the Studio CLI, create a project, configure a provider, and run your first pipeline in under 5 minutes.",
-    "eyebrow": "QUICK START · 4 STEPS",
+    "eyebrow": "Quick start · 4 steps",
     "title": "Get running in minutes.",
     "lead": "Install the CLI, create a project, wire a provider, run a pipeline.",
     "beta_banner": "Studio is in active beta. Expect bugs and breaking changes.",
@@ -164,7 +164,7 @@
   "contribute": {
     "meta_title": "Contribute to Studio — Open source, AGPL-3.0",
     "meta_description": "Studio is in active beta. Bug reports, PRs, and tool plugins are all welcome. Here's how to get started.",
-    "eyebrow": "CONTRIBUTING · AGPL-3.0",
+    "eyebrow": "Contributing · AGPL-3.0",
     "title": "Studio is open.",
     "lead": "Studio is in active beta. Issues, PRs, and tool plugins are welcome. The kernel is a commons — every contribution shapes what stays open.",
     "how_tag": "How to contribute",
@@ -210,7 +210,7 @@
   "mission": {
     "meta_title": "Mission — An explicitly political project",
     "meta_description": "Studio is an explicitly political project. Open source by structural choice, domain-agnostic by commitment, provider-agnostic by commitment, anti-capture by design.",
-    "eyebrow": "MISSION",
+    "eyebrow": "Mission",
     "hero_title": "An explicitly political project.",
     "hero_lead": "Seven positions. Open source, domain-agnostic, provider-agnostic, anti-capture. The kernel is a commons.",
     "s1_eyebrow": "01 · The position",
@@ -247,7 +247,7 @@
   "charter": {
     "meta_title": "Charter — What Studio is, what it isn't, and how it's governed",
     "meta_description": "Studio's charter describes what it is, what it is not, and how it is governed. A reference document for contributors, users, and anyone wondering why Studio is structured the way it is.",
-    "eyebrow": "STUDIO CHARTER",
+    "eyebrow": "Studio charter",
     "hero_title": "What Studio is, what it isn't, and how it's governed.",
     "hero_lead": "A reference document for contributors, users, and anyone wondering why Studio is structured the way it is.",
     "toc_label": "Contents",

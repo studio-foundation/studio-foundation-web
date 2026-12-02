@@ -10,7 +10,7 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "RUNTIME DE PIPELINES AGENTIQUES · AGPL-3.0",
+      "eyebrow": "Runtime de pipelines agentiques · AGPL-3.0",
       "title": "Un kernel. Une opinion.",
       "lead": "Studio exécute des pipelines d'agents IA via configuration YAML. Open source, déclaratif, piloté par le retry. C'est volontaire.",
       "cta_read": "Lire le cas →",
@@ -133,7 +133,7 @@
   "install": {
     "meta_title": "Installer Studio — Quick start en 4 étapes",
     "meta_description": "Installez le CLI Studio, créez un projet, configurez un fournisseur, et lancez votre premier pipeline en moins de 5 minutes.",
-    "eyebrow": "QUICK START · 4 ÉTAPES",
+    "eyebrow": "Quick start · 4 étapes",
     "title": "Opérationnel en quelques minutes.",
     "lead": "Installer le CLI, créer un projet, configurer un fournisseur, lancer un pipeline.",
     "beta_banner": "Studio est en beta active. Des bugs et des changements incompatibles sont à prévoir.",
@@ -164,7 +164,7 @@
   "contribute": {
     "meta_title": "Contribuer à Studio — Open source, AGPL-3.0",
     "meta_description": "Studio est en beta active. Les bug reports, PRs et tool plugins sont les bienvenus. Voici comment commencer.",
-    "eyebrow": "CONTRIBUER · AGPL-3.0",
+    "eyebrow": "Contribuer · AGPL-3.0",
     "title": "Studio est ouvert.",
     "lead": "Studio est en beta active. Les issues, les PRs et les tool plugins sont bienvenus. Le kernel est un commons — chaque contribution façonne ce qui reste ouvert.",
     "how_tag": "Comment contribuer",
@@ -210,7 +210,7 @@
   "mission": {
     "meta_title": "Mission — Un projet explicitement politique",
     "meta_description": "Studio est un projet explicitement politique. Open source par choix structurel, indépendant du domaine par engagement, indépendant du fournisseur par engagement, anti-capture par conception.",
-    "eyebrow": "MISSION",
+    "eyebrow": "Mission",
     "hero_title": "Un projet explicitement politique.",
     "hero_lead": "Sept positions. Open source, indépendant du domaine, indépendant du fournisseur, anti-capture. Le kernel est un bien commun.",
     "s1_eyebrow": "01 · La position",
@@ -247,7 +247,7 @@
   "charter": {
     "meta_title": "Charte — Ce que Studio est, ce qu'il n'est pas, et comment il est gouverné",
     "meta_description": "La charte de Studio décrit ce qu'il est, ce qu'il n'est pas, et comment il est gouverné. Un document de référence pour les contributeurs, les utilisateurs, et quiconque se demande pourquoi Studio est structuré ainsi.",
-    "eyebrow": "CHARTE STUDIO",
+    "eyebrow": "Charte Studio",
     "hero_title": "Ce que Studio est, ce qu'il n'est pas, et comment il est gouverné.",
     "hero_lead": "Un document de référence pour les contributeurs, les utilisateurs, et quiconque se demande pourquoi Studio est structuré ainsi.",
     "toc_label": "Contenu",

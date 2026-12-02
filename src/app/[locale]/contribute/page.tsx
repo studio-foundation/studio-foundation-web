@@ -140,7 +140,7 @@ export default function ContributePage() {
                 <div key={title} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
                     <h3 className="t-h4" style={{ margin: 0, color: 'var(--color-dark-fg)' }}>{title}</h3>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--color-dark-fg-dim)', textTransform: 'uppercase' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-dark-fg-dim)' }}>
                       {status}
                     </span>
                   </div>
