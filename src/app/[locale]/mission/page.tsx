@@ -3,7 +3,6 @@ import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
-import themes from '@/styles/themes.module.css';
 import { NAV_HREFS } from '@/lib/nav';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -42,7 +41,7 @@ export default function MissionPage() {
         py={[60, 54]}
       />
 
-      <div className={themes.light}>
+      <div data-theme="light">
         {SECTIONS.map((section) => (
           <WarmSection key={section.title} bg={section.bg} py={62}>
             <div style={{ maxWidth: 720 }}>

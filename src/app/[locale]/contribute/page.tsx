@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
 import ContributeSection from '@/components/contribute/ContributeSection';
-import themes from '@/styles/themes.module.css';
 import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -45,7 +44,7 @@ export default function ContributePage() {
       />
 
       {/* 2 — How to contribute · cream */}
-      <div className={themes.light}>
+      <div data-theme="light">
         <WarmSection bg="cream" py={62}>
           <FadeIn>
             <section style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -103,7 +102,7 @@ export default function ContributePage() {
       </WarmSection>
 
       {/* 4 — Development setup · cream, code blocks stay dark */}
-      <div className={themes.light}>
+      <div data-theme="light">
         <WarmSection bg="cream" py={62}>
           <FadeIn>
             <section style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -141,7 +140,7 @@ export default function ContributePage() {
                 <div key={title} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
                     <h3 className="t-h4" style={{ margin: 0, color: 'var(--color-dark-fg)' }}>{title}</h3>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--color-dark-fg-dim)', textTransform: 'uppercase' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-dark-fg-dim)' }}>
                       {status}
                     </span>
                   </div>
@@ -164,7 +163,7 @@ export default function ContributePage() {
       </WarmSection>
 
       {/* 6 — Closing · cream */}
-      <div className={themes.light}>
+      <div data-theme="light">
         <WarmSection bg="paperWarm" py={48}>
           <FadeIn>
             <div style={{ maxWidth: 680 }}>

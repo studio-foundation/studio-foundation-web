@@ -5,7 +5,6 @@ import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system
 import TextureGrid from '@/components/system/TextureGrid';
 import InstallStep from '@/components/install/InstallStep';
 import InstallYamlPreview from '@/components/install/InstallYamlPreview';
-import themes from '@/styles/themes.module.css';
 import { GITHUB_URL } from '@/lib/nav';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -45,7 +44,7 @@ export default function InstallPage() {
       />
 
       {/* 2 — Four steps + expected output · cream */}
-      <div className={themes.light}>
+      <div data-theme="light">
         <WarmSection bg="cream" py={48}>
           <FadeIn>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 680 }}>
@@ -62,7 +61,7 @@ export default function InstallPage() {
       </div>
 
       {/* 3 — Next steps · cream */}
-      <div className={themes.light}>
+      <div data-theme="light">
         <WarmSection bg="paperWarm" py={48}>
           <FadeIn>
             <p className="t-eyebrow" style={{ marginBottom: 8 }}>{t('next_tag')}</p>
