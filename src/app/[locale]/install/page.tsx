@@ -35,12 +35,6 @@ export default function InstallPage() {
         renderTexture={<><TextureGrid variant="base" /><div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(ellipse at top right, rgba(201, 100, 66, 0.22), transparent 55%)', pointerEvents: 'none' }} /></>}
         py={[36, 28]}
         titleProps={{ style: { fontSize: 'var(--fs-h2)', lineHeight: 1.05 } }}
-        ctas={
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: -12 }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.08em', color: 'var(--color-terra)', fontWeight: 700 }}>BETA</span>
-            <span className="t-small" style={{ color: 'var(--color-dark-fg-dim)', opacity: 0.7 }}>{t('beta_banner')}</span>
-          </div>
-        }
       />
 
       {/* 2 — Four steps + expected output · cream */}
