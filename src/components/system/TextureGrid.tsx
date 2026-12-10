@@ -9,9 +9,6 @@ const VARIANTS = {
   strong: { r: 1.3, opacity: 0.25 },
 };
 
-// Unique IDs to avoid pattern collisions when rendered multiple times on a page
-let idCounter = 0;
-
 export default function TextureGrid({ variant = 'base' }: TextureGridProps) {
   const id = React.useId();
   const patternId = `grid-${variant}-${id.replace(/:/g, '')}`;

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
-import { NAV_HREFS, GITHUB_URL, type NavKey } from '@/lib/nav';
+import { NAV_HREFS, GITHUB_URL } from '@/lib/nav';
 import { StudioWordmark } from '@arianeguay/design-system';
 import LangSwitch from './LangSwitch';
 import s from './Header.module.css';
