@@ -5,21 +5,16 @@ import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/de
 import TextureGrid from '@/components/system/TextureGrid';
 import TableOfContents from '@/components/charter/TableOfContents';
 import { NAV_HREFS } from '@/lib/nav';
-import { pageAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import styles from './charter.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'charter' });
-  return {
-    alternates: pageAlternates(locale, NAV_HREFS.charter),
+  return pageMetadata(locale, NAV_HREFS.charter, {
     title: t('meta_title'),
     description: t('meta_description'),
-    openGraph: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-    },
-  };
+  });
 }
 
 const CHARTER_SECTIONS = [

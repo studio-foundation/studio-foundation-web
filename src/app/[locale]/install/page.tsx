@@ -6,20 +6,15 @@ import TextureGrid from '@/components/system/TextureGrid';
 import InstallStep from '@/components/install/InstallStep';
 import InstallYamlPreview from '@/components/install/InstallYamlPreview';
 import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
-import { pageAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'install' });
-  return {
-    alternates: pageAlternates(locale, NAV_HREFS.install),
+  return pageMetadata(locale, NAV_HREFS.install, {
     title: t('meta_title'),
     description: t('meta_description'),
-    openGraph: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-    },
-  };
+  });
 }
 
 const STEP4_CMD = `studio run software/feature-builder --input "Add user authentication with email and password"`;
