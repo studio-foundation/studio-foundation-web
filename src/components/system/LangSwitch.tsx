@@ -2,22 +2,17 @@
 
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { usePathname } from 'next/navigation';
+import { getPathname, usePathname } from '@/i18n/navigation';
 
 export default function LangSwitch() {
   const locale = useLocale();
   const pathname = usePathname();
+  const otherLocale = locale === 'en' ? 'fr' : 'en';
 
-  function altHref(): string {
-    if (locale === 'en') {
-      return `/fr${pathname === '/' ? '' : pathname}`;
-    }
-    return pathname.replace(/^\/fr/, '') || '/';
-  }
-
+  // next-intl's Link would point English at /en/..., a redirect to the unprefixed URL.
   return (
-    <Link href={altHref()} className="t-mono-label" style={{ opacity: 0.7 }}>
-      {locale === 'en' ? 'FR' : 'EN'}
+    <Link href={getPathname({ href: pathname, locale: otherLocale })} className="t-mono-label" style={{ opacity: 0.7 }}>
+      {otherLocale.toUpperCase()}
     </Link>
   );
 }
