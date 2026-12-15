@@ -29,6 +29,18 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      // One host for the whole site: www would otherwise serve a crawlable duplicate.
+      // Here rather than in src/proxy.ts, whose matcher skips files (/llms.txt, /*.md).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.studio-foundation.org' }],
+        destination: 'https://studio-foundation.org/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   },
