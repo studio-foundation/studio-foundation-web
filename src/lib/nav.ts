@@ -9,4 +9,7 @@ export const NAV_HREFS: Record<NavKey, string> = {
   contribute: '/contribute',
 };
 
+/** Pages linked from the header, desktop nav and mobile menu alike. */
+export const HEADER_NAV_KEYS = ['mission', 'install', 'contribute'] as const satisfies readonly NavKey[];
+
 export const GITHUB_URL = 'https://github.com/studio-foundation/studio';

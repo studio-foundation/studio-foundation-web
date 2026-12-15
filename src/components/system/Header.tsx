@@ -4,12 +4,10 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
-import { NAV_HREFS, GITHUB_URL } from '@/lib/nav';
+import { NAV_HREFS, HEADER_NAV_KEYS, GITHUB_URL } from '@/lib/nav';
 import { StudioWordmark } from '@arianeguay/design-system';
 import LangSwitch from './LangSwitch';
 import s from './Header.module.css';
-
-const PRIMARY_NAV = ['mission', 'install', 'contribute'] as const;
 
 function useIsActive(href: string): boolean {
   const pathname = usePathname();
@@ -46,7 +44,7 @@ function NavLinks({ linkClassName, onNavigate }: { linkClassName: string; onNavi
   const t = useTranslations('nav');
   return (
     <>
-      {PRIMARY_NAV.map((key) => (
+      {HEADER_NAV_KEYS.map((key) => (
         <NavLink key={key} href={NAV_HREFS[key]} className={linkClassName} onClick={onNavigate}>
           {t(key)}
         </NavLink>
@@ -115,7 +113,7 @@ export default function Header() {
         </div>
       </div>
 
-      <nav id={menuId} className={s.menu} aria-label="Primary navigation" hidden={!menuOpen}>
+      <nav id={menuId} className={s.menu} aria-label="Mobile navigation" hidden={!menuOpen}>
         <NavLinks linkClassName={s.menuLink} onNavigate={() => setMenuOpen(false)} />
       </nav>
     </header>
