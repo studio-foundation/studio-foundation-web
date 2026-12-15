@@ -48,12 +48,9 @@ import { Button, Tag, WarmSection, PageHero, SectionHeader, RichText, YamlPrevie
 
 ### Résolution des CSS modules (next.config.ts)
 
-Deux configurations coexistent — **les deux sont nécessaires** :
+`transpilePackages` makes Next recompile the package source, so the design system's CSS modules resolve, in `next dev` and `next build` alike. No bundler alias to `src/index.ts` is needed: the production build renders the CSS modules without one.
 
-- `transpilePackages` — demande à Turbopack (dev) de recompiler le source du package. Turbopack lit le champ `"source"` dans les exports du package et pointe vers `src/index.ts` → CSS modules réels.
-- `webpack()` alias — en production (`pnpm build`), webpack ignore le champ `"source"` et tombe sur `dist/index.js` où les CSS modules sont des objets vides. L'alias redirige webpack vers `node_modules/@arianeguay/design-system/src/index.ts`.
-
-Ne pas supprimer ni `transpilePackages` ni le bloc `webpack()`.
+Do not remove `transpilePackages`.
 
 ### Composants locaux (`src/components/system/`)
 Seuls les composants **spécifiques à Studio Foundation Web** vivent ici :
@@ -91,4 +88,4 @@ Fichiers : `messages/en.json` et `messages/fr.json`.
 - Hardcoder des couleurs hex — tout passe par les tokens du DS
 - Utiliser `dangerouslySetInnerHTML` hors de `<RichText>`
 - Hardcoder des chemins de navigation — utiliser `src/lib/nav.ts`
-- Supprimer `transpilePackages` ou le bloc `webpack()` de `next.config.ts` — les CSS modules du DS ne fonctionneraient plus (en dev ou en prod)
+- Remove `transpilePackages` from `next.config.ts`: the design system's CSS modules would stop resolving
