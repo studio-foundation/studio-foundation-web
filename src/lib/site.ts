@@ -19,3 +19,49 @@ export function pageAlternates(locale: string, href: string) {
     },
   };
 }
+
+const OG_LOCALES: Record<string, string> = { en: 'en_US', fr: 'fr_CA' };
+
+// Reprend `size` et `alt` de `src/app/opengraph-image.tsx`.
+const OG_IMAGE = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'studio: — A kernel. An opinion.',
+};
+
+interface PageMetadataInput {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+
+// Métadonnées complètes d'une page. Next.js remplace l'objet `openGraph` (et
+// `twitter`) de la racine au lieu de le fusionner : une page qui pose le sien
+// perd l'image et l'URL. Toutes les pages passent donc par ici.
+export function pageMetadata(locale: string, href: string, input: PageMetadataInput) {
+  const alternates = pageAlternates(locale, href);
+  const ogTitle = input.ogTitle ?? input.title;
+  const ogDescription = input.ogDescription ?? input.description;
+  return {
+    alternates,
+    title: input.title,
+    description: input.description,
+    openGraph: {
+      type: 'website' as const,
+      siteName: 'studio:',
+      title: ogTitle,
+      description: ogDescription,
+      url: alternates.canonical,
+      locale: OG_LOCALES[locale] ?? OG_LOCALES.en,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: ogTitle,
+      description: ogDescription,
+      images: [OG_IMAGE],
+    },
+  };
+}
