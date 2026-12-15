@@ -1,3 +1,5 @@
+import { alt, size } from '@/app/opengraph-image';
+
 // Source unique pour l'URL canonique du site. Le slash final est retiré ici
 // pour qu'aucun consommateur ne produise de `//` en concaténant un href qui
 // commence déjà par `/` (cf. STU — double slash dans llms.txt / sitemap).
@@ -22,13 +24,7 @@ export function pageAlternates(locale: string, href: string) {
 
 const OG_LOCALES: Record<string, string> = { en: 'en_US', fr: 'fr_CA' };
 
-// Reprend `size` et `alt` de `src/app/opengraph-image.tsx`.
-const OG_IMAGE = {
-  url: '/opengraph-image',
-  width: 1200,
-  height: 630,
-  alt: 'studio: — A kernel. An opinion.',
-};
+const OG_IMAGE = { url: '/opengraph-image', ...size, alt };
 
 interface PageMetadataInput {
   title: string;
