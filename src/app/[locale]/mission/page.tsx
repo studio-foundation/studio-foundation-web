@@ -4,11 +4,13 @@ import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
 import { NAV_HREFS } from '@/lib/nav';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'mission' });
   return {
+    alternates: pageAlternates(locale, NAV_HREFS.mission),
     title: t('meta_title'),
     description: t('meta_description'),
     openGraph: {

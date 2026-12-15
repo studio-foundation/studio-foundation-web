@@ -1,32 +1,13 @@
-import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import Header from '@/components/system/Header';
 import Footer from '@/components/system/Footer';
-import { SITE_URL } from '@/lib/site';
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const isFr = locale === 'fr';
-  const canonical = isFr ? `${SITE_URL}/fr` : SITE_URL;
-
-  return {
-    alternates: {
-      canonical,
-      languages: {
-        en: SITE_URL,
-        fr: `${SITE_URL}/fr`,
-        'x-default': SITE_URL,
-      },
-    },
-  };
 }
 
 export function generateStaticParams() {

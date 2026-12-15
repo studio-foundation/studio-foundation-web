@@ -5,12 +5,14 @@ import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system
 import TextureGrid from '@/components/system/TextureGrid';
 import InstallStep from '@/components/install/InstallStep';
 import InstallYamlPreview from '@/components/install/InstallYamlPreview';
-import { GITHUB_URL } from '@/lib/nav';
+import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'install' });
   return {
+    alternates: pageAlternates(locale, NAV_HREFS.install),
     title: t('meta_title'),
     description: t('meta_description'),
     openGraph: {
