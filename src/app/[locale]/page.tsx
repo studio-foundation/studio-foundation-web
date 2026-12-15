@@ -11,12 +11,14 @@ import SectionArchitecture from '@/components/home/SectionArchitecture';
 import SectionProducts from '@/components/home/SectionProducts';
 import SectionCommons from '@/components/home/SectionCommons';
 import SectionClosing from '@/components/home/SectionClosing';
-import { GITHUB_URL } from '@/lib/nav';
+import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
+    alternates: pageAlternates(locale, NAV_HREFS.home),
     title: t('title'),
     description: t('description'),
   };
