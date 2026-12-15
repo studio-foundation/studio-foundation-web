@@ -77,12 +77,6 @@ Fichiers : `messages/en.json` et `messages/fr.json`.
 
 ---
 
-## Sandbox de développement
-
-`src/app/_dev/page.tsx` — page temporaire pour tester les composants DS. **À supprimer avant merge vers main.**
-
----
-
 ## Do Not
 
 - Copier des composants depuis `@arianeguay/design-system` en local — les importer depuis le package

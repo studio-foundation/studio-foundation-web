@@ -40,7 +40,3 @@ pnpm lint     # ESLint
 ## i18n
 
 Default locale is EN (no URL prefix). French is at `/fr/`. Switch via the `LangSwitch` component in the header.
-
-## Component sandbox
-
-Visit `/_dev` in dev mode to test all design system components. **Delete before merging to main.**
