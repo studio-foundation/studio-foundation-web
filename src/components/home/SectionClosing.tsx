@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { WarmSection, Button, FadeIn } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
 import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
+import LocaleButton from '@/components/system/LocaleButton';
 import styles from './SectionClosing.module.css';
 
 export default function SectionClosing() {
@@ -19,9 +20,9 @@ export default function SectionClosing() {
             <Button href={GITHUB_URL} variant="terra" external>
               {t('cta_github')}
             </Button>
-            <Button href={NAV_HREFS.mission} variant="outline" onDark>
+            <LocaleButton href={NAV_HREFS.mission} variant="outline" onDark>
               {t('cta_mission')}
-            </Button>
+            </LocaleButton>
           </div>
         </div>
       </FadeIn>

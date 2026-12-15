@@ -2,10 +2,11 @@ import { useTranslations } from 'next-intl';
 import { use } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/design-system';
+import { PageHero, WarmSection, FadeIn, CodeBlock } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
 import TableOfContents from '@/components/charter/TableOfContents';
 import { NAV_HREFS } from '@/lib/nav';
+import LocaleButton from '@/components/system/LocaleButton';
 import { pageMetadata } from '@/lib/site';
 import styles from './charter.module.css';
 
@@ -354,7 +355,7 @@ export default function CharterPage({ params }: { params: Promise<{ locale: stri
                     </div>
                   </div>
                   <div style={{ marginTop: 32 }}>
-                    <Button href={NAV_HREFS.contribute} variant="ghost">{t('s11_link')}</Button>
+                    <LocaleButton href={NAV_HREFS.contribute} variant="ghost">{t('s11_link')}</LocaleButton>
                   </div>
                 </FadeIn>
               </section>
@@ -380,7 +381,7 @@ export default function CharterPage({ params }: { params: Promise<{ locale: stri
 
               {/* Back to mission */}
               <div style={{ marginTop: 48, paddingTop: 32, borderTop: '1px solid var(--color-rule)' }}>
-                <Button href={NAV_HREFS.mission} variant="ghost">{t('link_mission')}</Button>
+                <LocaleButton href={NAV_HREFS.mission} variant="ghost">{t('link_mission')}</LocaleButton>
               </div>
 
             </div>

@@ -2,9 +2,10 @@ import { useTranslations } from 'next-intl';
 import { use } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system';
+import { PageHero, WarmSection, FadeIn } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
 import { NAV_HREFS } from '@/lib/nav';
+import LocaleButton from '@/components/system/LocaleButton';
 import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -85,9 +86,9 @@ export default function MissionPage({ params }: { params: Promise<{ locale: stri
               paddingBottom: 0,
               maxWidth: 720,
             }}>
-              <Button href={NAV_HREFS.charter} variant="ghost">
+              <LocaleButton href={NAV_HREFS.charter} variant="ghost">
                 {t('link_charter')}
-              </Button>
+              </LocaleButton>
             </div>
           </FadeIn>
         </WarmSection>

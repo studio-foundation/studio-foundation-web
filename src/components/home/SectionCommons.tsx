@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
-import { WarmSection, SectionHeader, Button, FadeIn } from '@arianeguay/design-system';
+import { WarmSection, SectionHeader, FadeIn } from '@arianeguay/design-system';
 import { NAV_HREFS } from '@/lib/nav';
+import LocaleButton from '@/components/system/LocaleButton';
 import styles from './SectionCommons.module.css';
 
 export default function SectionCommons() {
@@ -32,7 +33,7 @@ export default function SectionCommons() {
         <FadeIn>
           <div className={styles.left}>
             <p className="t-lead-sm" style={{ marginBottom: 32 }}>{t('left_body')}</p>
-            <Button href={NAV_HREFS.charter} variant="terra">{t('left_cta')}</Button>
+            <LocaleButton href={NAV_HREFS.charter} variant="terra">{t('left_cta')}</LocaleButton>
           </div>
         </FadeIn>
         <FadeIn delay={100}>
