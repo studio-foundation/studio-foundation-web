@@ -12,15 +12,18 @@ import SectionArchitecture from '@/components/home/SectionArchitecture';
 import SectionProducts from '@/components/home/SectionProducts';
 import SectionCommons from '@/components/home/SectionCommons';
 import SectionClosing from '@/components/home/SectionClosing';
-import { GITHUB_URL } from '@/lib/nav';
+import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
+  return pageMetadata(locale, NAV_HREFS.home, {
     title: t('title'),
     description: t('description'),
-  };
+    ogTitle: t('og_title'),
+    ogDescription: t('og_description'),
+  });
 }
 
 export default function HomePage({ params }: { params: Promise<{ locale: string }> }) {

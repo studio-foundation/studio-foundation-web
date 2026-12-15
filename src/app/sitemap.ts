@@ -1,10 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { NAV_HREFS, NAV_KEYS } from '@/lib/nav';
-import { SITE_URL } from '@/lib/site';
-
-// EN sans préfixe, FR avec /fr — cf. routing `localePrefix: 'as-needed'`
-const enUrl = (href: string) => (href === '/' ? SITE_URL : `${SITE_URL}${href}`);
-const frUrl = (href: string) => (href === '/' ? `${SITE_URL}/fr` : `${SITE_URL}/fr${href}`);
+import { enUrl, frUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

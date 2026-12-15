@@ -6,7 +6,8 @@
     "install": "Install",
     "contribute": "Contribute",
     "github": "GitHub ↗",
-    "lang": "EN / FR"
+    "lang": "EN / FR",
+    "menu": "Menu"
   },
   "home": {
     "hero": {
@@ -204,7 +205,9 @@
   },
   "meta": {
     "title": "Studio Foundation — Agentic pipeline orchestrator",
-    "description": "Studio is a domain-agnostic agentic pipeline orchestrator. Execute multi-stage LLM workflows with strict output validation and automatic retry."
+    "description": "Studio is a domain-agnostic agentic pipeline orchestrator. Execute multi-stage LLM workflows with strict output validation and automatic retry.",
+    "og_title": "studio: — A kernel. An opinion.",
+    "og_description": "Domain-agnostic agentic pipeline runtime with structural validation."
   },
   "mission": {
     "meta_title": "Mission — An explicitly political project",
