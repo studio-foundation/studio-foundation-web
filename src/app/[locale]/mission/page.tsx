@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { use } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
@@ -28,7 +29,8 @@ const SECTIONS = [
   { eyebrow: 's7_eyebrow', title: 's7_title', paragraphs: ['s7_p1'] as const, bg: 'paper' as const, quote: 's7_quote' as const },
 ] as const;
 
-export default function MissionPage() {
+export default function MissionPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('mission');
 
   return (

@@ -37,7 +37,7 @@ Ce repo **consomme** `@arianeguay/design-system` — ne pas y dupliquer les comp
 
 ### Import des styles globaux
 ```ts
-// src/app/layout.tsx
+// src/app/[locale]/layout.tsx (le layout racine)
 import '@arianeguay/design-system/styles';
 ```
 

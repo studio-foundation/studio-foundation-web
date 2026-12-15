@@ -1,37 +1,9 @@
 import type { Metadata } from 'next';
-import { Fraunces, Inter, JetBrains_Mono, Ubuntu } from 'next/font/google';
-import { getLocale } from 'next-intl/server';
-import '@arianeguay/design-system/styles';
-import './globals.css';
 import { SITE_URL } from '@/lib/site';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-  style: ['italic'],
-  display: 'swap',
-  axes: ['opsz'],
-});
-
-const ubuntu = Ubuntu({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-ubuntu',
-  display: 'swap',
-});
-
+// The document (<html>, fonts, styles) lives in [locale]/layout.tsx, which knows the locale from
+// its route param. This layout only carries the site-wide metadata: kept here, above [locale],
+// so the home page gets the title template and this segment's opengraph-image.
 export const metadata: Metadata = {
   title: {
     default: 'studio: — Agentic pipeline runtime',
@@ -66,16 +38,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = await getLocale();
-
-  return (
-    <html
-      lang={locale}
-      data-theme="dark"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${fraunces.variable} ${ubuntu.variable}`}
-    >
-      <body suppressHydrationWarning>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return children;
 }

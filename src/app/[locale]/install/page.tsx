@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { use } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const STEP4_CMD = `studio run software/feature-builder --input "Add user authentication with email and password"`;
 
-export default function InstallPage() {
+export default function InstallPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('install');
 
   return (
