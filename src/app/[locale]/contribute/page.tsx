@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { use } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
@@ -23,7 +24,8 @@ const SETUP_COMMANDS = [
   'pnpm build',
 ];
 
-export default function ContributePage() {
+export default function ContributePage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('contribute');
 
   return (

@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { use } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/design-system';
 import TextureGrid from '@/components/system/TextureGrid';
@@ -59,7 +60,8 @@ function Rule() {
   return <hr className={styles.rule} />;
 }
 
-export default function CharterPage() {
+export default function CharterPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('charter');
 
   const tocItems = CHARTER_SECTIONS.map(({ id, titleKey }) => ({
