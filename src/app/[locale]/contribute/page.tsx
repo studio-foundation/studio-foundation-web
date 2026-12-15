@@ -6,6 +6,7 @@ import { PageHero, WarmSection, Button, FadeIn, CodeBlock } from '@arianeguay/de
 import TextureGrid from '@/components/system/TextureGrid';
 import ContributeSection from '@/components/contribute/ContributeSection';
 import { GITHUB_URL, NAV_HREFS } from '@/lib/nav';
+import LocaleButton from '@/components/system/LocaleButton';
 import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -167,7 +168,7 @@ export default function ContributePage({ params }: { params: Promise<{ locale: s
           <FadeIn>
             <div style={{ maxWidth: 680 }}>
               <p className="t-body" style={{ color: 'var(--color-ink-mute)', marginBottom: 16 }}>{t('closing_body')}</p>
-              <Button href={NAV_HREFS.charter} variant="ghost">{t('closing_cta')}</Button>
+              <LocaleButton href={NAV_HREFS.charter} variant="ghost">{t('closing_cta')}</LocaleButton>
             </div>
           </FadeIn>
         </WarmSection>

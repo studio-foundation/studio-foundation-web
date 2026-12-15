@@ -55,6 +55,7 @@ Do not remove `transpilePackages`.
 ### Composants locaux (`src/components/system/`)
 Seuls les composants **spécifiques à Studio Foundation Web** vivent ici :
 - `LangSwitch.tsx` — switcher EN/FR client component
+- `LocaleButton.tsx` — the DS `Button` with the locale-aware `Link`, for every internal button (a bare `Button` drops the `/fr` prefix)
 
 Tout le reste vient du package partagé.
 
