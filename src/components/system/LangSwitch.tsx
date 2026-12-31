@@ -11,7 +11,7 @@ export default function LangSwitch() {
 
   // next-intl's Link would point English at /en/..., a redirect to the unprefixed URL.
   return (
-    <Link href={getPathname({ href: pathname, locale: otherLocale })} className="t-mono-label" style={{ opacity: 0.7 }}>
+    <Link href={getPathname({ href: pathname, locale: otherLocale })} className="t-mono-label">
       {otherLocale.toUpperCase()}
     </Link>
   );

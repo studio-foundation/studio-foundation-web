@@ -70,7 +70,6 @@
   font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--color-dark-fg-dim);
-  opacity: 0.5;
 }
 
 @media (max-width: 640px) {
