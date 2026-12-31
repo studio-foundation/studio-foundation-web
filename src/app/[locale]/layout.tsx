@@ -42,7 +42,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       className={fontVariables}
     >
       <body suppressHydrationWarning>
-        <NextIntlClientProvider messages={messages}>
+        {/* Only what client components read (the header, the /install copy button): each namespace
+            here is serialized into the HTML of every page. */}
+        <NextIntlClientProvider messages={{ nav: messages.nav, install: messages.install }}>
           <div data-theme="dark" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             <a href="#main-content" className={s.skipLink}>
               {t('skip_to_content')}

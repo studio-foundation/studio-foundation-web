@@ -66,6 +66,7 @@ Tout le reste vient du package partagé.
 Fichiers : `messages/en.json` et `messages/fr.json`.
 
 - `useTranslations()` et `useLocale()` fonctionnent en Server et Client Components — appeler directement dans le composant, pas de prop-drilling
+- Client Component qui appelle `useTranslations()` → son namespace doit figurer dans les `messages` de `NextIntlClientProvider` (`src/app/[locale]/layout.tsx`), sinon la page affiche les clés brutes. Rien à ajouter pour un Server Component
 - HTML dans les traductions → clés fractionnées (`title_start` / `title_accent` / `title_end`), pas de markup inline
 - `t.raw('key')` + `<RichText>` si la chaîne contient du HTML
 
