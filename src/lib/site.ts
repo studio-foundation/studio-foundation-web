@@ -1,4 +1,5 @@
-import { alt, size } from '@/app/opengraph-image';
+import { getTranslations } from 'next-intl/server';
+import { size } from '@/app/[locale]/opengraph-image';
 
 // Source unique pour l'URL canonique du site. Le slash final est retiré ici
 // pour qu'aucun consommateur ne produise de `//` en concaténant un href qui
@@ -24,8 +25,6 @@ export function pageAlternates(locale: string, href: string) {
 
 const OG_LOCALES: Record<string, string> = { en: 'en_US', fr: 'fr_CA' };
 
-const OG_IMAGE = { url: '/opengraph-image', ...size, alt };
-
 interface PageMetadataInput {
   title: string;
   description: string;
@@ -36,8 +35,14 @@ interface PageMetadataInput {
 // Métadonnées complètes d'une page. Next.js remplace l'objet `openGraph` (et
 // `twitter`) de la racine au lieu de le fusionner : une page qui pose le sien
 // perd l'image et l'URL. Toutes les pages passent donc par ici.
-export function pageMetadata(locale: string, href: string, input: PageMetadataInput) {
+export async function pageMetadata(locale: string, href: string, input: PageMetadataInput) {
   const alternates = pageAlternates(locale, href);
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const ogImage = {
+    url: locale === 'fr' ? frUrl('/opengraph-image') : enUrl('/opengraph-image'),
+    ...size,
+    alt: t('og_title'),
+  };
   const ogTitle = input.ogTitle ?? input.title;
   const ogDescription = input.ogDescription ?? input.description;
   return {
@@ -51,13 +56,13 @@ export function pageMetadata(locale: string, href: string, input: PageMetadataIn
       description: ogDescription,
       url: alternates.canonical,
       locale: OG_LOCALES[locale] ?? OG_LOCALES.en,
-      images: [OG_IMAGE],
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image' as const,
       title: ogTitle,
       description: ogDescription,
-      images: [OG_IMAGE],
+      images: [ogImage],
     },
   };
 }
