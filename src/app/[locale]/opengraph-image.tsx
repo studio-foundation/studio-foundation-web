@@ -1,11 +1,18 @@
+import { getTranslations } from 'next-intl/server';
 import { ImageResponse } from 'next/og';
+import { routing } from '@/i18n/routing';
 
-export const runtime = 'edge';
-export const alt = 'studio: — A kernel. An opinion.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OgImage() {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function OgImage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'home.hero' });
+
   return new ImageResponse(
     (
       <div
@@ -16,25 +23,15 @@ export default function OgImage() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'flex-end',
-          background: '#2a2018',
+          backgroundColor: '#2a2018',
+          // Dot grid as a gradient: ImageResponse draws an SVG <pattern> at the wrong scale.
+          // Stops in %, since it draws nothing for px ones: 5.3% is a 0.9px radius on this tile.
+          backgroundImage: 'radial-gradient(circle at 12px 12px, rgba(234, 217, 212, 0.14) 5.3%, transparent 5.3%)',
+          backgroundSize: '24px 24px',
           padding: '72px 80px',
           fontFamily: 'system-ui, sans-serif',
-          position: 'relative',
         }}
       >
-        {/* Dot grid texture — simplified static version for ImageResponse */}
-        <svg
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-              <circle cx="12" cy="12" r="0.9" fill="#ead9d4" fillOpacity="0.14" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-
         {/* Wordmark */}
         <div
           style={{
@@ -62,7 +59,7 @@ export default function OgImage() {
             marginBottom: '12px',
           }}
         >
-          A kernel. An opinion.
+          {t('title')}
         </div>
 
         {/* URL */}

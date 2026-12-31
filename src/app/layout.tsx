@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/site';
 
 // The document (<html>, fonts, styles) lives in [locale]/layout.tsx, which knows the locale from
 // its route param. This layout only carries the site-wide metadata: kept here, above [locale],
-// so the home page gets the title template and this segment's opengraph-image.
+// so the home page gets the title template.
 export const metadata: Metadata = {
   title: {
     default: 'studio: — Agentic pipeline runtime',
