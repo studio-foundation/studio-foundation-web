@@ -32,7 +32,7 @@ export default function MissionPage({ params }: { params: Promise<{ locale: stri
   const t = useTranslations('mission');
 
   return (
-    <main>
+    <>
       <PageHero
         eyebrow={t('eyebrow')}
         title={t('hero_title')}
@@ -93,6 +93,6 @@ export default function MissionPage({ params }: { params: Promise<{ locale: stri
           </FadeIn>
         </WarmSection>
       </div>
-    </main>
+    </>
   );
 }

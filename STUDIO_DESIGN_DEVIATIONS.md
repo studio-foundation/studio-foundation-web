@@ -88,12 +88,12 @@ Le portfolio n'a pas de header/footer — Studio introduit les deux comme compos
 
 - Fond `--color-dark` (#2a2018)
 - Wordmark `studio:` à 84px
-- Tagline : "A kernel. An opinion."
+- Tagline : `home.hero.title` dans la langue de la page (`messages/en.json`, `messages/fr.json`)
 - URL : studio-foundation.org
 - Texture dot grid `strong` en background
-- Générée via Next.js `ImageResponse` (edge runtime)
+- Une image par locale, générée via Next.js `ImageResponse` (`generateStaticParams`)
 
-**Fichier :** `src/app/opengraph-image.tsx`
+**Fichier :** `src/app/[locale]/opengraph-image.tsx`
 
 ---
 

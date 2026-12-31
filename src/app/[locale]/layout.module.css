@@ -1,0 +1,29 @@
+.main {
+  flex: 1;
+  /* Height of the sticky header with its border, which would otherwise cover the top of the target. */
+  scroll-margin-top: 57px;
+}
+
+.skipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 101;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-dark-fg);
+  background: var(--color-dark);
+  border: 1px solid var(--color-dark-rule);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.skipLink:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
