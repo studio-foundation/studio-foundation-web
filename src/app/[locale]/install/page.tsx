@@ -25,7 +25,7 @@ export default function InstallPage({ params }: { params: Promise<{ locale: stri
   const t = useTranslations('install');
 
   return (
-    <main>
+    <>
       {/* 1 — Hero · dark */}
       <PageHero
         eyebrow={t('eyebrow')}
@@ -99,6 +99,6 @@ export default function InstallPage({ params }: { params: Promise<{ locale: stri
           </div>
         </FadeIn>
       </WarmSection>
-    </main>
+    </>
   );
 }

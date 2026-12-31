@@ -71,7 +71,7 @@ export default function CharterPage({ params }: { params: Promise<{ locale: stri
   }));
 
   return (
-    <main>
+    <>
       <PageHero
         eyebrow={t('eyebrow')}
         title={t('hero_title')}
@@ -388,6 +388,6 @@ export default function CharterPage({ params }: { params: Promise<{ locale: stri
           </div>
         </WarmSection>
       </div>
-    </main>
+    </>
   );
 }

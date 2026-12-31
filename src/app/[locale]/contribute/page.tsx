@@ -30,7 +30,7 @@ export default function ContributePage({ params }: { params: Promise<{ locale: s
   const t = useTranslations('contribute');
 
   return (
-    <main>
+    <>
       {/* 1 — Hero · dark */}
       <PageHero
         eyebrow={t('eyebrow')}
@@ -173,6 +173,6 @@ export default function ContributePage({ params }: { params: Promise<{ locale: s
           </FadeIn>
         </WarmSection>
       </div>
-    </main>
+    </>
   );
 }
