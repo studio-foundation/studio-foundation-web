@@ -3,23 +3,19 @@ import { NAV_HREFS, NAV_KEYS } from '@/lib/nav';
 import { enUrl, frUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return NAV_KEYS.map((key) => {
+  return NAV_KEYS.flatMap((key) => {
     const href = NAV_HREFS[key];
+    const languages = {
+      en: enUrl(href),
+      fr: frUrl(href),
+      'x-default': enUrl(href),
+    };
 
-    return {
-      url: enUrl(href),
-      lastModified,
+    return [languages.en, languages.fr].map((url) => ({
+      url,
       changeFrequency: 'monthly' as const,
       priority: key === 'home' ? 1 : 0.8,
-      alternates: {
-        languages: {
-          en: enUrl(href),
-          fr: frUrl(href),
-          'x-default': enUrl(href),
-        },
-      },
-    };
+      alternates: { languages },
+    }));
   });
 }
