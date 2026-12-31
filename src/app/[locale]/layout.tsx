@@ -1,5 +1,5 @@
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import '@arianeguay/design-system/styles';
 import '../globals.css';
@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import Header from '@/components/system/Header';
 import Footer from '@/components/system/Footer';
 import { fontVariables } from '@/lib/fonts';
+import s from './layout.module.css';
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -32,6 +33,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const t = await getTranslations('nav');
 
   return (
     <html
@@ -42,8 +44,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
           <div data-theme="dark" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+            <a href="#main-content" className={s.skipLink}>
+              {t('skip_to_content')}
+            </a>
             <Header />
-            <main style={{ flex: 1 }}>
+            <main id="main-content" className={s.main}>
               {children}
             </main>
             <Footer />
