@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 type Status = 'idle' | 'copied' | 'failed';
@@ -10,6 +10,7 @@ const LABEL_KEYS = { idle: 'copy_label', copied: 'copied_label', failed: 'copy_f
 export default function CopyButton({ text }: { text: string }) {
   const t = useTranslations('install');
   const [status, setStatus] = useState<Status>('idle');
+  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copied = status === 'copied';
 
   const handleCopy = async () => {
@@ -19,7 +20,8 @@ export default function CopyButton({ text }: { text: string }) {
     } catch {
       setStatus('failed');
     }
-    setTimeout(() => setStatus('idle'), 2000);
+    clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setStatus('idle'), 2000);
   };
 
   return (
