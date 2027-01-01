@@ -16,3 +16,10 @@ services:
 secrets:
   github_token:
     environment: GITHUB_TOKEN
+
+networks:
+  default:
+    driver_opts:
+      # Fixed, so the host can filter this container's network by interface name:
+      # an automatic name changes every time the network is recreated.
+      com.docker.network.bridge.name: br-pub-studio
