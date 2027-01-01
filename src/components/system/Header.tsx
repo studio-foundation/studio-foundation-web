@@ -90,11 +90,11 @@ export default function Header() {
   return (
     <header className={s.header}>
       <div className={s.inner}>
-        <Link href="/" className={s.wordmarkLink} aria-label="Studio Foundation — Home">
+        <Link href="/" className={s.wordmarkLink} aria-label={t('home_link_label')}>
           <StudioWordmark size={20} onDark />
         </Link>
 
-        <nav className={s.nav} aria-label="Primary navigation">
+        <nav className={s.nav} aria-label={t('primary_label')}>
           <NavLinks linkClassName={s.navLink} />
         </nav>
 
@@ -113,7 +113,7 @@ export default function Header() {
         </div>
       </div>
 
-      <nav id={menuId} className={s.menu} aria-label="Mobile navigation" hidden={!menuOpen}>
+      <nav id={menuId} className={s.menu} aria-label={t('mobile_label')} hidden={!menuOpen}>
         <NavLinks linkClassName={s.menuLink} onNavigate={() => setMenuOpen(false)} />
       </nav>
     </header>
