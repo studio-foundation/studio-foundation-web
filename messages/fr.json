@@ -151,6 +151,8 @@
     "copied_label": "Copié",
     "copy_failed_label": "Échec",
     "next_tag": "Prochaines étapes",
+    "next_title": "Et après ?",
+    "next_lead": "Votre pipeline tourne. Trois directions pour aller plus loin.",
     "next1_title": "Personnaliser votre pipeline",
     "next1_body": "Modifiez les stages, agents et contrats en YAML. Le template est un point de départ, pas une contrainte.",
     "next1_link": "Config de pipeline →",

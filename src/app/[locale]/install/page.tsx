@@ -58,8 +58,8 @@ export default function InstallPage({ params }: { params: Promise<{ locale: stri
         <WarmSection bg="paperWarm" py={48}>
           <FadeIn>
             <p className="t-eyebrow" style={{ marginBottom: 8 }}>{t('next_tag')}</p>
-            <h2 className="t-h2" style={{ margin: '0 0 12px' }}>{"What's next?"}</h2>
-            <p className="t-body" style={{ margin: '0 0 28px', color: 'var(--color-ink-mute)', maxWidth: 480 }}>{"You have a pipeline running. Three directions to take it further."}</p>
+            <h2 className="t-h2" style={{ margin: '0 0 12px' }}>{t('next_title')}</h2>
+            <p className="t-body" style={{ margin: '0 0 28px', color: 'var(--color-ink-mute)', maxWidth: 480 }}>{t('next_lead')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, maxWidth: 860 }}>
               {([
                 { title: t('next1_title'), body: t('next1_body'), link: t('next1_link'), href: `${GITHUB_URL}/blob/main/docs/pipelines.md` },

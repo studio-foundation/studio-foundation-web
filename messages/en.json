@@ -151,6 +151,8 @@
     "copied_label": "Copied",
     "copy_failed_label": "Failed",
     "next_tag": "Next steps",
+    "next_title": "What's next?",
+    "next_lead": "You have a pipeline running. Three directions to take it further.",
     "next1_title": "Customize your pipeline",
     "next1_body": "Edit stages, agents, and contracts in YAML. The template is a starting point, not a constraint.",
     "next1_link": "Pipeline config →",
