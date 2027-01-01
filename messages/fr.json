@@ -8,7 +8,14 @@
     "contribute": "Contribuer",
     "github": "GitHub ↗",
     "lang": "EN / FR",
-    "menu": "Menu"
+    "menu": "Menu",
+    "home_link_label": "Studio Foundation — Accueil",
+    "primary_label": "Navigation principale",
+    "mobile_label": "Navigation mobile"
+  },
+  "footer": {
+    "tagline": "Studio est un projet de la Fondation Ariane Guay.",
+    "initiated_by": "Lancé par"
   },
   "home": {
     "hero": {
