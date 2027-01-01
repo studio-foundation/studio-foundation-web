@@ -91,7 +91,7 @@ export default function InstallPage({ params }: { params: Promise<{ locale: stri
             <p className="t-eyebrow" style={{ marginBottom: 16, color: 'var(--color-dark-fg-dim)' }}>{t('more_title')}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
               <span className="t-body" style={{ color: 'var(--color-dark-fg-dim)' }}>
-                {t('more_docs')} <span style={{ opacity: 0.55 }}>{t('more_docs_note')}</span>
+                {t('more_docs')} {t('more_docs_note')}
               </span>
               <span style={{ color: 'var(--color-dark-rule)' }}>·</span>
               <Button href={`${GITHUB_URL}#readme`} variant="ghost" external onDark>{t('more_github')}</Button>
